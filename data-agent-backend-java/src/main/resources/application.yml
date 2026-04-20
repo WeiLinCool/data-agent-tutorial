@@ -1,0 +1,36 @@
+server:
+  port: 9933
+
+spring:
+  application:
+    name: data-agent
+  profiles:
+    active: private
+  datasource:
+    url: jdbc:postgresql://localhost:5432/data_agent_tutorial
+    username: 
+    password: 
+    driver-class-name: org.postgresql.Driver
+  ai:
+    openai:
+      base-url: 
+      api-key: 
+      chat:
+        options:
+          model: 
+      embedding:
+        options:
+          model: text-embedding-v4
+    vectorstore:
+      pgvector:
+        index-type: HNSW
+        distance-type: cosine_distance
+        dimensions: 1024
+        initialize-schema: true
+
+mybatis-plus:
+  configuration:
+    log-impl: org.apache.ibatis.logging.stdout.StdOutImpl
+  global-config:
+    db-config:
+      id-type: assign_uuid
